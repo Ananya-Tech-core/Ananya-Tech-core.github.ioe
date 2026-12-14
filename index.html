@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090612">
+<title>Ananya Parangi | CSE Student Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090612;
+  --card: #151020;
+  --purple: #a855f7;
+  --light: #d8b4fe;
+  --text: #f8f5ff;
+  --muted: #aaa0b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, #6520a522, transparent 35%),
+    radial-gradient(circle at 85% 60%, #8b35ff20, transparent 35%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #090612dd;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff12;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--light);
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--light);
+}
+
+.menu-btn {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+section {
+  padding: 105px 9%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  padding-top: 130px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #a855f766;
+  color: var(--light);
+  background: #a855f71a;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 70px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#c084fc,#9333ea,#e9d5ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: clamp(20px,3vw,29px);
+  margin: 15px 0;
+  color: #d6c9e7;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 570px;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 13px 25px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+  display: inline-block;
+}
+
+.primary {
+  background: linear-gradient(100deg,#9333ea,#c084fc);
+  color: white;
+  box-shadow: 0 0 25px #9333ea55;
+}
+
+.secondary {
+  border: 1px solid #a855f7;
+  color: var(--light);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #a855f766;
+}
+
+.photo-area {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.photo-ring {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  padding: 7px;
+  background: conic-gradient(#9333ea,#e9d5ff,#6b21a8,#9333ea);
+  box-shadow: 0 0 35px #a855f766;
+  animation: glow 4s infinite alternate;
+}
+
+.photo-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--bg);
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px #9333ea55; }
+  to { box-shadow: 0 0 55px #9333eaaa; }
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title small {
+  color: var(--purple);
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.section-title h2 {
+  font-size: 35px;
+  margin-top: 8px;
+}
+
+.section-title h2 span {
+  color: var(--light);
+}
+
+.about-card,
+.education-card,
+.skill-card,
+.project-card,
+.contact-card {
+  background: linear-gradient(145deg,#1a1229,#100c19);
+  border: 1px solid #a855f733;
+  border-radius: 17px;
+  padding: 30px;
+  transition: .35s;
+}
+
+.about-card:hover,
+.education-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.contact-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--purple);
+  box-shadow: 0 10px 35px #9333ea22;
+}
+
+.about-card p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.education-card {
+  max-width: 750px;
+  margin: auto;
+}
+
+.education-card h3 {
+  color: var(--light);
+  margin-bottom: 12px;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.skill-card {
+  text-align: center;
+}
+
+.skill-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.skill-card h3 {
+  color: var(--light);
+  margin-bottom: 10px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.skill-level {
+  height: 6px;
+  background: #30243d;
+  border-radius: 20px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.skill-level div {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg,#9333ea,#d8b4fe);
+  border-radius: 20px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.project-card {
+  min-height: 190px;
+}
+
+.project-card .project-icon {
+  font-size: 30px;
+}
+
+.project-card h3 {
+  margin: 15px 0 8px;
+  color: var(--light);
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-label {
+  display: inline-block;
+  color: #d8b4fe;
+  background: #9333ea22;
+  padding: 5px 10px;
+  font-size: 10px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.contact-icon {
+  font-size: 30px;
+}
+
+.contact-card h3 {
+  font-size: 14px;
+  color: var(--light);
+}
+
+.contact-card p {
+  color: var(--muted);
+  font-size: 12px;
+  word-break: break-word;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #ffffff15;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--light);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  nav { padding: 16px 5%; }
+
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #100b1b;
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 140px;
+  }
+
+  .hero p { margin: auto; }
+
+  .buttons { justify-content: center; }
+
+  .photo-ring {
+    width: 235px;
+    height: 235px;
+  }
+
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:550px) {
+  section { padding: 85px 6%; }
+  .skills-grid,
+  .projects-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .section-title h2 { font-size: 28px; }
+  .hero h1 { font-size: 42px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">A<span>.</span></a>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">
+    ☰
+  </button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#education" onclick="closeMenu()">Education</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <span class="tag">WELCOME TO MY PORTFOLIO</span>
+
+    <h1>Hi, I'm <span class="gradient">Ananya</span></h1>
+
+    <h2>Computer Science Engineering Student</h2>
+
+    <p>
+      I am Ananya Parangi, a final-year Computer Science
+      Engineering student at Sree Vahini Institute of
+      Science and Technology. I am interested in technology,
+      programming and web development. I enjoy learning
+      new skills and building creative projects.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="photo-area">
+    <div class="photo-ring">
+      <img src="profile.png" alt="Ananya Parangi profile photo">
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title reveal">
+    <small>GET TO KNOW ME</small>
+    <h2>About <span>Me</span></h2>
+  </div>
+
+  <div class="about-card reveal">
+    <p>
+      Hello! I'm Ananya Parangi, a passionate Computer
+      Science and Engineering student. I am currently
+      pursuing my final year at Sree Vahini Institute
+      of Science and Technology.
+
+      <br><br>
+
+      My technical interests include Python programming,
+      HTML and CSS. I am continuously improving my
+      technical knowledge and exploring new opportunities
+      to apply what I learn.
+      
+      <br><br>
+
+      My goal is to grow as a software professional
+      through continuous learning, creativity and
+      practical experience.
+    </p>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-title reveal">
+    <small>MY ACADEMIC JOURNEY</small>
+    <h2>My <span>Education</span></h2>
+  </div>
+
+  <div class="education-card reveal">
+    <h3>🎓 Bachelor of Technology (B.Tech)</h3>
+    <p><strong>College:</strong> Sree Vahini Institute of Science and Technology</p>
+    <p><strong>Branch:</strong> Computer Science and Engineering (CSE)</p>
+    <p><strong>Academic Status:</strong> Final Year</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-title reveal">
+    <small>WHAT I AM LEARNING</small>
+    <h2>Technical <span>Skills</span></h2>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🐍</div>
+      <h3>Python</h3>
+      <p>Programming and problem-solving</p>
+      <div class="skill-level"><div></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <h3>HTML</h3>
+      <p>Web page structure and content</p>
+      <div class="skill-level"><div></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <h3>CSS</h3>
+      <p>Web design and styling</p>
+      <div class="skill-level"><div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-title reveal">
+    <small>MY LEARNING JOURNEY</small>
+    <h2>My <span>Projects</span></h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-icon">💻</div>
+      <h3>Personal Portfolio Website</h3>
+      <p>
+        A personal website designed using HTML and CSS
+        to introduce myself, showcase my skills and
+        share my contact information.
+      </p>
+      <span class="project-label">HTML · CSS · GitHub Pages</span>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🐍</div>
+      <h3>Python Practice Programs</h3>
+      <p>
+        A collection of Python learning exercises
+        created to practise programming concepts
+        and improve problem-solving skills.
+      </p>
+      <span class="project-label">Python · Learning</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title reveal">
+    <small>LET'S CONNECT</small>
+    <h2>Contact <span>Me</span></h2>
+  </div>
+
+  <div class="contact-grid">
+
+    <a href="mailto:parangiananya80@gmail.com"
+       class="contact-card reveal">
+      <div class="contact-icon">📧</div>
+      <div>
+        <h3>Email Me</h3>
+        <p>parangiananya80@gmail.com</p>
+      </div>
+    </a>
+
+    <a href="https://github.com/Ananya-Tech-core"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="contact-card reveal">
+      <div class="contact-icon">🐙</div>
+      <div>
+        <h3>GitHub</h3>
+        <p>Ananya-Tech-core</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <p>Designed with <span>♥</span> by Ananya Parangi</p>
+  <p>© <span id="year"></span> Ananya. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("active");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <p>📞 Phone: 
+    <a href="tel:+917702973427">
+      +91 7702973427
+    </a>
+  </p>
+
+  <p>📧 Email:
+    <a href="mailto:parangiananya80@gmail.com">
+      parangiananya80@gmail.com
+    </a>
+  </p>
+
+  <p>💬 WhatsApp:
+    <a href="https://wa.me/917702973427"
+       target="_blank">
+      Chat with Me
+    </a>
+  </p>
+</section>
+</body>
+</html>
